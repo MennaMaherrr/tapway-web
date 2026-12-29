@@ -1,10 +1,17 @@
 import { useState } from 'react';
-import { CheckCircle2, CreditCard, QrCode, Radio, Smartphone } from 'lucide-react';
+import {
+  CheckCircle2,
+  CreditCard,
+  MapPin,
+  QrCode,
+  Radio,
+  Smartphone,
+} from 'lucide-react';
 import { useLanguage } from '../hooks/useLanguage';
 import { useInView } from '../hooks/useInView';
 import { TRANSLATIONS } from '../data/translations';
 
-const STEP_ICONS = [CreditCard, Smartphone, QrCode];
+const STEP_ICONS = [MapPin, CreditCard, Smartphone, QrCode];
 
 export function BoardingFlowSection() {
   const { lang, isArabic } = useLanguage();
@@ -19,7 +26,7 @@ export function BoardingFlowSection() {
     <section
       id="how-it-works"
       ref={sectionRef}
-      className="bg-white py-18 sm:py-24"
+      className="bg-white py-20 sm:py-26"
     >
       <div
         className={`section-reveal mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 ${
@@ -36,7 +43,7 @@ export function BoardingFlowSection() {
         </div>
 
         <div className="mt-10 grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
-          {/* Ordered 3-step interactive sequence */}
+          {/* Ordered 4-step end-to-end journey */}
           <div className="space-y-3 lg:col-span-7">
             {t.steps.map((step, idx) => {
               const isSelected = idx === activeIndex;
@@ -74,12 +81,12 @@ export function BoardingFlowSection() {
             })}
           </div>
 
-          {/* Synchronized interactive visual stage */}
+          {/* Synchronized interactive stage */}
           <div className="lg:col-span-5">
             <div className="tapway-hero-stage relative overflow-hidden rounded-3xl border border-[#57DCC5]/25 p-7 text-white shadow-[0_24px_54px_-16px_rgba(8,19,29,0.55)]">
               <div className="flex items-center justify-between">
                 <span className="relative flex h-12 w-12 items-center justify-center rounded-2xl bg-[#57DCC5]/18 text-[#57DCC5]">
-                  {activeIndex === 1 && (
+                  {activeIndex === 2 && (
                     <span
                       className="animate-nfc-wave absolute inset-0 rounded-2xl border border-[#57DCC5]/65"
                       aria-hidden="true"
@@ -88,7 +95,7 @@ export function BoardingFlowSection() {
                   <ActiveIcon className="h-6 w-6" aria-hidden="true" />
                 </span>
                 <span className="rounded-full border border-[#57DCC5]/30 bg-white/8 px-3 py-1 text-xs font-bold text-[#57DCC5] tabular-nums">
-                  {activeStep.num} / 03
+                  {activeStep.num} / 04
                 </span>
               </div>
 
@@ -100,8 +107,21 @@ export function BoardingFlowSection() {
                   {activeStep.previewAmount}
                 </p>
 
-                {/* Step-specific authentic mini UI visual */}
                 {activeIndex === 0 && (
+                  <div className="mt-5 flex items-center justify-between rounded-2xl border border-white/15 bg-white/[0.06] px-4 py-3 text-xs">
+                    <span className="inline-flex items-center gap-2 font-bold text-white">
+                      <MapPin className="h-4 w-4 text-[#57DCC5]" aria-hidden="true" />
+                      <span>
+                        {isArabic ? 'أقرب محطة: 300 م' : 'Nearest stop: 300 m'}
+                      </span>
+                    </span>
+                    <span className="rounded-full bg-[#57DCC5]/20 px-2.5 py-0.5 font-bold text-[#57DCC5]">
+                      GPS
+                    </span>
+                  </div>
+                )}
+
+                {activeIndex === 1 && (
                   <div className="mt-5 flex items-center justify-between rounded-2xl border border-white/15 bg-white/[0.06] px-4 py-3 text-xs">
                     <span className="inline-flex items-center gap-2 font-bold text-white">
                       <span className="rounded bg-white/15 px-2 py-0.5 text-[10px] text-[#57DCC5]">
@@ -115,7 +135,7 @@ export function BoardingFlowSection() {
                   </div>
                 )}
 
-                {activeIndex === 1 && (
+                {activeIndex === 2 && (
                   <div className="mt-5 flex items-center justify-between rounded-2xl border border-[#57DCC5]/30 bg-[#57DCC5]/10 px-4 py-3 text-xs">
                     <span className="inline-flex items-center gap-2 font-bold text-[#57DCC5]">
                       <Radio className="h-4 w-4" aria-hidden="true" />
@@ -127,10 +147,12 @@ export function BoardingFlowSection() {
                   </div>
                 )}
 
-                {activeIndex === 2 && (
+                {activeIndex === 3 && (
                   <div className="mt-5 flex items-center justify-between rounded-2xl border border-white/15 bg-white/[0.06] px-4 py-3 text-xs">
                     <span className="font-medium text-white/85">
-                      {isArabic ? 'تذكرة صعود جاهزة بدون إنترنت' : 'Offline-ready boarding pass'}
+                      {isArabic
+                        ? 'تذكرة صعود جاهزة بدون إنترنت'
+                        : 'Offline-ready boarding pass'}
                     </span>
                     <QrCode className="h-6 w-6 text-[#57DCC5]" aria-hidden="true" />
                   </div>
@@ -141,7 +163,6 @@ export function BoardingFlowSection() {
                 </div>
               </div>
 
-              {/* Interactive progress step pills */}
               <div className="mt-6 flex gap-2">
                 {t.steps.map((s, idx) => (
                   <button

@@ -20,6 +20,9 @@ export function Footer() {
             aria-label="Footer links"
             className="flex flex-wrap gap-x-6 gap-y-2 text-sm font-medium text-[#3A4F61]"
           >
+            <a href="#showcase" className="hover:text-[#007E78]">
+              {nav.showcase}
+            </a>
             <a href="#corridors" className="hover:text-[#007E78]">
               {nav.routes}
             </a>

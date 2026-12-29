@@ -4,6 +4,7 @@ import { Navbar } from './components/Navbar';
 import { DynamicToast } from './components/DynamicToast';
 import { Footer } from './components/Footer';
 import { HeroSection } from './sections/HeroSection';
+import { AppShowcaseSection } from './sections/AppShowcaseSection';
 import { CorridorExplorerSection } from './sections/CorridorExplorerSection';
 import { FareGuideSection } from './sections/FareGuideSection';
 import { BoardingFlowSection } from './sections/BoardingFlowSection';
@@ -45,6 +46,7 @@ function TapWayLandingContent() {
           onSelectRoute={setSelectedRouteId}
           onNotify={handleNotify}
         />
+        <AppShowcaseSection onNotify={handleNotify} />
         <CorridorExplorerSection
           selectedGovId={selectedGovId}
           onSelectGov={handleSelectGov}

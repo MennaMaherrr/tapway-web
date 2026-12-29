@@ -11,10 +11,10 @@ export function Navbar() {
   const [scrolledPastHero, setScrolledPastHero] = useState(false);
 
   const navLinks = [
+    { href: '#showcase', label: t.showcase },
     { href: '#corridors', label: t.routes },
     { href: '#fares', label: t.fares },
     { href: '#how-it-works', label: t.howItWorks },
-    { href: '#accessibility', label: t.accessibility },
     { href: '#architecture', label: t.architecture },
   ];
 
