@@ -10,7 +10,7 @@ import { FareGuideSection } from './sections/FareGuideSection';
 import { BoardingFlowSection } from './sections/BoardingFlowSection';
 import { AccessibilitySection } from './sections/AccessibilitySection';
 import { ArchitectureSection } from './sections/ArchitectureSection';
-import { EarlyAccessSection } from './sections/EarlyAccessSection';
+import { ClosingCtaSection } from './sections/ClosingCtaSection';
 import { GOVERNORATE_NETWORKS } from './data/portSaidTransit';
 
 function TapWayLandingContent() {
@@ -57,7 +57,7 @@ function TapWayLandingContent() {
         <BoardingFlowSection />
         <AccessibilitySection />
         <ArchitectureSection />
-        <EarlyAccessSection onNotify={handleNotify} />
+        <ClosingCtaSection />
       </main>
       <Footer />
     </div>
