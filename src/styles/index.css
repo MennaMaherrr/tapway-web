@@ -1,0 +1,341 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: 'IBMPlexSansArabic';
+  src: url('/fonts/IBMPlexSansArabic-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'IBMPlexSansArabic';
+  src: url('/fonts/IBMPlexSansArabic-Medium.ttf') format('truetype');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'IBMPlexSansArabic';
+  src: url('/fonts/IBMPlexSansArabic-SemiBold.ttf') format('truetype');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'IBMPlexSansArabic';
+  src: url('/fonts/IBMPlexSansArabic-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --tw-navy: #162A3B;
+  --tw-navy-deep: #0F202E;
+  --tw-harbour: #08131D;
+  --tw-mid-teal: #0E3E47;
+  --tw-deep-teal: #0A575B;
+  --tw-teal: #007E78;
+  --tw-mint: #57DCC5;
+  --tw-mint-soft: #E8F6F4;
+  --tw-surface: #F5F8FA;
+  --tw-border: #DCE5EC;
+  --tw-muted: #526677;
+}
+
+@layer base {
+  html {
+    font-family: 'IBMPlexSansArabic', system-ui, -apple-system, sans-serif;
+    scroll-behavior: smooth;
+    color: var(--tw-navy);
+    background-color: var(--tw-surface);
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--tw-mint);
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.tapway-brand-gradient {
+  background: linear-gradient(135deg, #0F202E 0%, #162A3B 46%, #0A575B 100%);
+}
+
+.tapway-card-gradient {
+  background: linear-gradient(135deg, #162A3B 0%, #0E3E47 55%, #0A575B 100%);
+}
+
+/* Deep Harbour atmospheric hero backdrop with controlled Suez Canal Mint illumination */
+.tapway-hero-stage {
+  background-color: #08131D;
+  background-image:
+    radial-gradient(62% 55% at 22% 48%, rgba(87, 220, 197, 0.14) 0%, rgba(0, 126, 120, 0.06) 44%, transparent 74%),
+    radial-gradient(50% 60% at 80% 18%, rgba(0, 126, 120, 0.18) 0%, transparent 70%),
+    linear-gradient(180deg, #08131D 0%, #0D1E2C 68%, #0B252E 100%);
+}
+
+/* Precision frosted glass panels floating beside the interactive simulator */
+.tapway-glass-panel {
+  background: linear-gradient(145deg, rgba(20, 41, 58, 0.84) 0%, rgba(11, 25, 37, 0.9) 100%);
+  border: 1px solid rgba(87, 220, 197, 0.24);
+  box-shadow:
+    0 20px 44px -12px rgba(4, 10, 16, 0.65),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+/* Luminous primary CTA with controlled mint glow & specular top edge */
+.tapway-luminous-cta {
+  background: linear-gradient(135deg, #008B84 0%, #007E78 55%, #0A5F62 100%);
+  box-shadow:
+    0 0 0 1px rgba(87, 220, 197, 0.42),
+    0 14px 34px -8px rgba(87, 220, 197, 0.38),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 220ms ease,
+    filter 200ms ease;
+}
+
+.tapway-luminous-cta:hover {
+  box-shadow:
+    0 0 0 1px rgba(87, 220, 197, 0.72),
+    0 18px 42px -6px rgba(87, 220, 197, 0.52),
+    inset 0 1px 0 rgba(255, 255, 255, 0.36);
+  filter: brightness(1.06);
+}
+
+.tapway-luminous-cta:active {
+  transform: scale(0.98);
+}
+
+/* Subtle ticket perforation cutouts for the Apple Wallet style boarding pass */
+.ticket-notch-left,
+.ticket-notch-right {
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background-color: #F5F8FA;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.ticket-notch-left {
+  left: -9px;
+}
+
+.ticket-notch-right {
+  right: -9px;
+}
+
+@keyframes toastDrop {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -14px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
+  }
+}
+
+@keyframes receiptRise {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes heroReveal {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes floatGentleA {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes floatGentleB {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(6px);
+  }
+}
+
+@keyframes signalTravel {
+  from {
+    stroke-dashoffset: 420;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes nfcWave {
+  0% {
+    transform: scale(0.88);
+    opacity: 0.55;
+  }
+  100% {
+    transform: scale(1.22);
+    opacity: 0;
+  }
+}
+
+@keyframes payHighlightRing {
+  0% {
+    box-shadow: 0 0 0 0 rgba(87, 220, 197, 0.75);
+  }
+  70% {
+    box-shadow: 0 0 0 12px rgba(87, 220, 197, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(87, 220, 197, 0);
+  }
+}
+
+.animate-toast-drop {
+  animation: toastDrop 240ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-receipt-rise {
+  animation: receiptRise 280ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-hero-reveal {
+  animation: heroReveal 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-hero-reveal-delay-1 {
+  animation: heroReveal 560ms cubic-bezier(0.22, 1, 0.36, 1) 90ms both;
+}
+
+.animate-hero-reveal-delay-2 {
+  animation: heroReveal 600ms cubic-bezier(0.22, 1, 0.36, 1) 170ms both;
+}
+
+.animate-float-a {
+  animation: floatGentleA 5.8s ease-in-out infinite;
+}
+
+.animate-float-b {
+  animation: floatGentleB 6.6s ease-in-out infinite;
+}
+
+.animate-signal-line {
+  stroke-dasharray: 64 356;
+  animation: signalTravel 7.5s linear infinite;
+}
+
+.animate-signal-line-slow {
+  stroke-dasharray: 48 372;
+  animation: signalTravel 10.5s linear infinite;
+}
+
+.animate-nfc-wave {
+  animation: nfcWave 1.6s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.animate-pay-highlight {
+  animation: payHighlightRing 1.1s ease-out 2;
+}
+
+@keyframes stepSwap {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes routeBeam {
+  from {
+    stroke-dashoffset: 360;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.animate-step-swap {
+  animation: stepSwap 300ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-route-beam {
+  stroke-dasharray: 28 332;
+  animation: routeBeam 3.2s linear infinite;
+}
+
+.section-reveal {
+  transition: opacity 480ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 480ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.section-reveal-hidden {
+  opacity: 0;
+  transform: translateY(16px);
+}
+
+.section-reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-toast-drop,
+  .animate-receipt-rise,
+  .animate-hero-reveal,
+  .animate-hero-reveal-delay-1,
+  .animate-hero-reveal-delay-2,
+  .animate-float-a,
+  .animate-float-b,
+  .animate-signal-line,
+  .animate-signal-line-slow,
+  .animate-nfc-wave,
+  .animate-pay-highlight,
+  .animate-step-swap,
+  .animate-route-beam {
+    animation: none;
+  }
+  .section-reveal,
+  .section-reveal-hidden {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
